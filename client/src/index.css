@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;500;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paw-gradient-1: #ffb200;
+  --paw-gradient-2: #ff5e62;
+  --paw-gradient-3: #8e54e9;
+  --paw-gradient-4: #4f7cff;
+
+  --paw-bg: #0b0f1a;
+  --paw-surface: #121826;
+  --paw-card: #161b2e;
+  --paw-accent: #6366f1;
+  --paw-text: #e5e7eb;
+  --paw-text-muted: #9ca3af;
+  --paw-neon-1: rgba(99, 102, 241, 0.18);
+  --paw-neon-2: rgba(139, 92, 246, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Nunito', sans-serif;
+  color: var(--paw-text);
+  background: var(--paw-bg);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body[data-mode='guardian'] {
+  --paw-bg: #0b0f1a;
+  --paw-surface: #121826;
+  --paw-card: #161b2e;
+  --paw-accent: #6366f1;
+  --paw-text: #e5e7eb;
+  --paw-text-muted: #9ca3af;
+  --paw-neon-1: rgba(99, 102, 241, 0.2);
+  --paw-neon-2: rgba(139, 92, 246, 0.16);
+}
+
+body[data-mode='pet'] {
+  --paw-bg: #071a1f;
+  --paw-surface: #0f2a30;
+  --paw-card: #12343c;
+  --paw-accent: #22d3ee;
+  --paw-text: #e6fffa;
+  --paw-text-muted: #93c5cf;
+  --paw-neon-1: rgba(34, 211, 238, 0.2);
+  --paw-neon-2: rgba(14, 165, 233, 0.16);
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: auto;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(70px);
+  opacity: 0.45;
+  transition: background 0.3s ease, opacity 0.3s ease;
+}
+
+body::before {
+  width: 300px;
+  height: 300px;
+  top: -70px;
+  left: -70px;
+  background: radial-gradient(circle, var(--paw-neon-1), transparent 70%);
+}
+
+body::after {
+  width: 360px;
+  height: 360px;
+  bottom: -120px;
+  right: -90px;
+  background: radial-gradient(circle, var(--paw-neon-2), transparent 70%);
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Baloo 2', cursive;
+}
+
+.page-enter {
+  animation: pageEnter 0.25s ease;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-soft {
+  background: var(--paw-card);
+  border-color: rgba(229, 231, 235, 0.1);
+  color: var(--paw-text);
+  @apply rounded-3xl border shadow-soft backdrop-blur-md transition-all duration-300;
+}
+
+.input-field {
+  border-color: rgba(229, 231, 235, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--paw-text);
+  @apply w-full rounded-2xl border px-4 py-3 text-sm outline-none transition-all duration-300 placeholder:text-slate-300 focus:ring-2;
+  --tw-ring-color: color-mix(in srgb, var(--paw-accent) 45%, transparent);
+}
+
+.input-field:focus {
+  border-color: var(--paw-accent);
+}
+
+.btn-primary {
+  background: var(--paw-accent);
+  color: #061118;
+  @apply rounded-2xl px-4 py-3 font-semibold transition-all duration-300;
+}
+
+.btn-secondary {
+  border-color: rgba(229, 231, 235, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--paw-text);
+  @apply rounded-2xl border px-4 py-3 font-semibold transition-all duration-300;
+}
+
+.logo-glow {
+  filter: drop-shadow(0 0 12px rgba(79, 124, 255, 0.22));
+}
+
+.gradient-text {
+  color: var(--paw-text);
+}
+
+.surface-layer {
+  background: color-mix(in srgb, var(--paw-surface) 90%, transparent);
+}
+
+.mode-fade {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.text-muted {
+  color: var(--paw-text-muted);
+}
